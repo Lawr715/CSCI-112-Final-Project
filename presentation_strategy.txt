@@ -1,0 +1,40 @@
+PRESENTATION STRUCTURE: CSCI 112 FINAL PROJECT
+
+1. DATASET INTRODUCTION (SIZE, DIVERSITY, AND SOURCE)
+- Goal: Establish the dataset as "reputable and large" (Rubric Point 1).
+- Content: 
+    - 63,791 unique game entries from 1980 to 2024.
+    - Features: Titles, Platforms, Genres, Publishers, and 4 regional sales categories.
+- Why it matters: This dataset allows us to see how the gaming industry evolved from the Atari 2600 to the PlayStation 5.
+
+2. DATABASE & DATA MODEL CHOICE (THE "WHY")
+- Goal: Explain the rationale behind DynamoDB and the Key Schema (Rubric Point 2).
+- Why DynamoDB: High horizontal scalability. Manual JAR setup for full control.
+- Key Schema:
+    - Partition Key (title): Identifies the product.
+    - Sort Key (console): Crucial for handling cross-platform releases (e.g., GTA V on 5 different consoles).
+- Result: No duplicate conflicts; high data integrity.
+
+3. THE GSI STRATEGY (ADVANCED ARCHITECTURE)
+- Goal: Show creativity in modifying ER principles for NoSQL.
+- The Problem: You can't perform complex analytics on just PK/SK.
+- The Solution: 3 Global Secondary Indexes:
+    1. GenreSalesIndex: Allows instant grouping of games by Genre.
+    2. PlatformTimelineIndex: Enables chronological trend analysis for platforms.
+    3. ScoreReviewIndex: Links critic quality scores to sales data.
+
+4. QUERY ANALYSIS & INSIGHTS (THE MEAT)
+- Goal: Show one-third complex queries with visualizations (Rubric Point 3).
+- Query 1 (Regional Strategy): 
+    - Reasoning: Identifying primary markets for marketing spend.
+    - Insight: Different genres have distinct regional "home grounds" (e.g., PAL for Sports/Soccer).
+- Query 2 (Platform Lifecycle):
+    - Reasoning: Analyzing the hardware "Golden Age."
+    - Insight: Determining when a console is "Sunsetted" and software quality peaks.
+- Query 3 (Quality vs Revenue):
+    - Reasoning: Evaluating if a high Critic Score (out of 10) guarantees millions in sales.
+    - Insight: Highlighting the "Quality ROI" curve.
+
+5. SUMMARY & HANDOVER
+- Technical Conclusion: Transitioning from 64k raw rows to a queryable, 3-index database.
+- Final Submission: Adhere to the CSCI112-Project2-... folder naming convention.
